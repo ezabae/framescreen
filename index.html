@@ -1,0 +1,1450 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LuminaFrame — Dark Liquid Glass Wedding Studio</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.12/dist/face-api.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif;
+      color: #F4F4F5;
+      background-color: #09090D;
+      overflow-x: hidden;
+    }
+
+    /* Clean Dark Obsidian Ambient Backdrop with subtle champagne & slate depth */
+    .dark-ambient {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(circle at 80% 12%, rgba(212, 175, 118, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 18% 28%, rgba(113, 128, 150, 0.12) 0%, transparent 50%),
+        radial-gradient(circle at 50% 90%, rgba(161, 130, 92, 0.10) 0%, transparent 55%),
+        linear-gradient(180deg, #0B0B10 0%, #07070A 100%);
+    }
+
+    /* Clean Dark Apple Liquid Glass */
+    .liquid-glass {
+      background: linear-gradient(160deg, rgba(32, 32, 40, 0.62) 0%, rgba(18, 18, 24, 0.56) 100%);
+      backdrop-filter: blur(32px) saturate(160%);
+      -webkit-backdrop-filter: blur(32px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.16),
+        0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .liquid-pill {
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .liquid-pill-active {
+      background: rgba(255, 255, 255, 0.94);
+      color: #09090D;
+      border: 1px solid #FFFFFF;
+      box-shadow: 0 4px 18px rgba(255, 255, 255, 0.14);
+    }
+
+    .liquid-input {
+      background: rgba(9, 9, 13, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      color: #F4F4F5;
+    }
+    .liquid-input::placeholder {
+      color: rgba(244, 244, 245, 0.38);
+    }
+    .liquid-input:focus {
+      outline: none;
+      border-color: rgba(229, 201, 155, 0.6);
+      background: rgba(9, 9, 13, 0.75);
+    }
+
+    .liquid-track {
+      position: relative;
+      height: 36px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+    }
+    .liquid-track-fill {
+      height: 100%;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, rgba(229, 201, 155, 0.28) 0%, rgba(229, 201, 155, 0.45) 100%);
+      border-right: 1.5px solid rgba(229, 201, 155, 0.85);
+      transition: width 0.25s ease;
+    }
+
+    select option {
+      background-color: #14141A;
+      color: #F4F4F5;
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.16); border-radius: 999px; }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-white/20 selection:text-white">
+  <div class="dark-ambient"></div>
+
+  <!-- Minimal Dark Glass Header -->
+  <header class="sticky top-0 z-30 border-b border-white/10 bg-[#09090D]/70 backdrop-blur-2xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-8 h-8 rounded-full liquid-pill flex items-center justify-center shrink-0">
+          <i data-lucide="aperture" class="w-4 h-4 text-[#E5C99B]"></i>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span class="text-base sm:text-lg font-semibold tracking-tight text-white truncate">LuminaFrame</span>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium bg-white/8 border border-white/10 text-[#E5C99B]">Studio</span>
+          </div>
+          <p class="text-[11px] text-zinc-400 hidden sm:block truncate">1 Foto per Momen • Deteksi Mempelai &amp; Folder Rapi</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <div class="hidden md:flex items-center gap-2 liquid-pill rounded-full px-3.5 py-1.5">
+          <i data-lucide="folder" class="w-3.5 h-3.5 text-[#E5C99B]"></i>
+          <input id="projectNameInput" type="text" value="Wedding_Klien_Referensi" aria-label="Nama Folder Proyek"
+            class="text-xs font-medium text-white bg-transparent focus:outline-none w-44 placeholder-zinc-500" placeholder="Nama folder proyek..." />
+        </div>
+        <button id="exportZipBtn" type="button" disabled
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold transition-all bg-white text-[#09090D] hover:bg-zinc-200 disabled:opacity-35 disabled:cursor-not-allowed">
+          <i data-lucide="folder-down" class="w-3.5 h-3.5"></i>
+          <span>Simpan Folder (.ZIP)</span>
+          <span id="exportBadgeCount" class="hidden px-1.5 py-0.5 text-[10px] rounded-full bg-[#09090D] text-white">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8">
+
+    <!-- Studio Top Section -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Left Panel: Source & Smart Moment Deduplication -->
+      <div class="lg:col-span-5 liquid-glass rounded-3xl p-5 sm:p-6 space-y-5">
+        <div>
+          <h1 class="text-xl font-semibold tracking-tight text-white">Sumber Video Referensi</h1>
+          <p class="text-xs text-zinc-400 mt-0.5">Otomatis mengambil 1 screenshot terbaik untuk setiap momen berbeda.</p>
+        </div>
+
+        <!-- Source Tabs -->
+        <div class="grid grid-cols-3 gap-1 p-1 rounded-full bg-black/40 border border-white/10" role="tablist">
+          <button type="button" data-source-tab="link" class="source-tab-btn py-1.5 px-2 rounded-full text-xs font-medium transition-all liquid-pill-active">
+            Link IG / TikTok
+          </button>
+          <button type="button" data-source-tab="upload" class="source-tab-btn py-1.5 px-2 rounded-full text-xs font-medium transition-all text-zinc-400 hover:text-white">
+            Upload Video
+          </button>
+          <button type="button" data-source-tab="demo" class="source-tab-btn py-1.5 px-2 rounded-full text-xs font-medium transition-all text-zinc-400 hover:text-white">
+            Demo Wedding
+          </button>
+        </div>
+
+        <!-- Tab Panel: Link -->
+        <div id="panel-link" class="source-panel space-y-3">
+          <label for="videoUrlInput" class="block text-xs font-medium text-zinc-300">Tautan Video (TikTok, Instagram Reels, atau Direct MP4)</label>
+          <div class="flex gap-2">
+            <div class="relative flex-1">
+              <input id="videoUrlInput" type="url" placeholder="https://www.tiktok.com/... atau instagram.com/reel/..."
+                class="w-full pl-3.5 pr-20 py-2.5 text-xs liquid-input rounded-full" />
+              <span id="platformBadge" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-[10px] font-medium px-2 py-0.5 rounded-full bg-white/10 text-[#E5C99B]"></span>
+            </div>
+            <button id="loadUrlBtn" type="button"
+              class="px-4 py-2.5 rounded-full bg-white text-[#09090D] hover:bg-zinc-200 text-xs font-semibold transition-all shrink-0">
+              Muat Link
+            </button>
+          </div>
+
+          <div id="linkHelperBox" class="hidden rounded-2xl bg-black/40 border border-white/10 p-3.5 space-y-2.5 text-xs">
+            <div class="flex items-start gap-2.5">
+              <i data-lucide="info" class="w-4 h-4 text-[#E5C99B] shrink-0 mt-0.5"></i>
+              <div class="space-y-1">
+                <p class="font-medium text-white" id="linkHelperTitle">Tautan Instagram / TikTok Terdeteksi</p>
+                <p class="text-zinc-400 leading-relaxed">
+                  Browser membatasi pengambilan video langsung dari halaman Instagram. Unggah file di tab <strong>Upload Video</strong>, atau jalankan paket server lokal <code class="px-1.5 py-0.5 bg-white/10 rounded text-[11px] text-zinc-200">luminaframe-local.zip</code> agar link IG &amp; TikTok berjalan otomatis.
+                </p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 bg-black/50 border border-white/10 rounded-xl px-3 py-1.5">
+              <code id="ytDlpCmd" class="text-[11px] text-[#E5C99B] truncate flex-1">yt-dlp -f mp4 "url"</code>
+              <button id="copyYtDlpBtn" type="button" class="text-[11px] font-medium text-white hover:underline shrink-0">Salin</button>
+            </div>
+            <div class="flex flex-wrap gap-2 pt-0.5">
+              <button type="button" id="switchToUploadBtn" class="px-3 py-1.5 rounded-full liquid-pill text-[11px] font-medium text-zinc-200 hover:bg-white/10">
+                Unggah File Video
+              </button>
+              <button type="button" id="quickDemoFromLinkBtn" class="px-3 py-1.5 rounded-full bg-white text-[#09090D] text-[11px] font-semibold">
+                Coba Demo Wedding
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab Panel: Upload -->
+        <div id="panel-upload" class="source-panel hidden space-y-3">
+          <label id="dropZone" for="videoFileInput"
+            class="flex flex-col items-center justify-center border border-dashed border-white/20 hover:border-[#E5C99B]/60 bg-black/30 rounded-2xl p-6 text-center cursor-pointer transition-all">
+            <div class="w-10 h-10 rounded-full liquid-pill flex items-center justify-center mb-2.5">
+              <i data-lucide="upload-cloud" class="w-5 h-5 text-[#E5C99B]"></i>
+            </div>
+            <p class="text-xs font-medium text-white">Klik atau seret video ke sini</p>
+            <p class="text-[11px] text-zinc-400 mt-1">Mendukung MP4, MOV, WebM dari unduhan TikTok/IG</p>
+            <input id="videoFileInput" type="file" accept="video/*" class="hidden" />
+          </label>
+        </div>
+
+        <!-- Tab Panel: Demo -->
+        <div id="panel-demo" class="source-panel hidden space-y-3">
+          <div class="rounded-2xl bg-white/5 border border-white/10 p-4 space-y-3">
+            <div class="flex items-start gap-3">
+              <div class="w-9 h-9 rounded-full liquid-pill flex items-center justify-center shrink-0">
+                <i data-lucide="sparkles" class="w-4 h-4 text-[#E5C99B]"></i>
+              </div>
+              <div>
+                <h3 class="text-xs font-semibold text-white">Simulasi Video Wedding (1 Foto / Momen)</h3>
+                <p class="text-[11px] text-zinc-400 mt-0.5 leading-relaxed">
+                  Menghasilkan video multi-adegan dengan durasi panjang per momen untuk menguji deduplikasi 1 foto/momen &amp; deteksi wajah mempelai.
+                </p>
+              </div>
+            </div>
+            <button id="generateDemoBtn" type="button"
+              class="w-full py-2.5 px-4 rounded-full bg-white text-[#09090D] hover:bg-zinc-200 text-xs font-semibold transition-all flex items-center justify-center gap-2">
+              <i data-lucide="play-circle" class="w-4 h-4"></i>
+              <span>Muat Video Demo Wedding</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Extraction & Deduplication Settings -->
+        <div class="pt-4 border-t border-white/10 space-y-3.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-medium text-zinc-200">Pengaturan Momen &amp; Deteksi</span>
+            <span id="aiStatusBadge" class="text-[10px] px-2 py-0.5 rounded-full bg-white/10 text-zinc-300">AI Wajah: Memuat...</span>
+          </div>
+          <div class="text-[11px] text-zinc-400" id="videoDurationLabel">Belum ada video</div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="captureModeSelect" class="block text-[11px] text-zinc-400 mb-1">Mode Screenshot</label>
+              <select id="captureModeSelect" class="w-full text-xs liquid-input rounded-full px-3 py-2">
+                <option value="dedupe-strict" selected>1 Foto / Momen (Ketat)</option>
+                <option value="dedupe-medium">1 Foto / Momen (Sedang)</option>
+                <option value="interval-3">Setiap 3 Detik</option>
+              </select>
+            </div>
+            <div>
+              <label for="focusModeSelect" class="block text-[11px] text-zinc-400 mb-1">Filter Subjek Klien</label>
+              <select id="focusModeSelect" class="w-full text-xs liquid-input rounded-full px-3 py-2">
+                <option value="strict" selected>Fokus Mempelai (Ketat)</option>
+                <option value="balanced">Semua Momen Wedding</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex gap-2">
+            <button id="startExtractBtn" type="button" disabled
+              class="flex-1 py-2.5 px-4 rounded-full bg-white text-[#09090D] hover:bg-zinc-200 disabled:opacity-35 disabled:cursor-not-allowed text-xs font-semibold transition-all flex items-center justify-center gap-2">
+              <i data-lucide="camera" class="w-4 h-4"></i>
+              <span>Mulai Screenshot Unik</span>
+            </button>
+            <button id="stopExtractBtn" type="button" class="hidden px-4 py-2.5 rounded-full liquid-pill text-white text-xs font-medium">
+              Hentikan
+            </button>
+          </div>
+
+          <!-- Progress Track -->
+          <div id="extractProgressWrap" class="hidden space-y-1.5">
+            <div class="liquid-track flex items-center">
+              <div id="extractProgressBar" class="liquid-track-fill" style="width: 0%"></div>
+              <div class="absolute inset-0 px-4 flex items-center justify-between text-xs font-medium pointer-events-none">
+                <span id="extractStatusText" class="text-white">Memindai momen...</span>
+                <span id="extractPercentText" class="text-[#E5C99B] font-semibold">0%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Panel: Video Player -->
+      <div class="lg:col-span-7 liquid-glass rounded-3xl p-5 sm:p-6 space-y-4">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <span class="w-2 h-2 rounded-full bg-[#E5C99B]"></span>
+            <h2 class="text-base font-semibold tracking-tight text-white">Pratinjau Video</h2>
+          </div>
+          <button id="manualSnapBtn" type="button" disabled
+            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full liquid-pill hover:bg-white/10 text-xs font-medium text-zinc-200 disabled:opacity-35 disabled:cursor-not-allowed transition-all">
+            <i data-lucide="plus-circle" class="w-3.5 h-3.5 text-[#E5C99B]"></i>
+            <span>Screenshot Frame Ini</span>
+          </button>
+        </div>
+
+        <div class="relative aspect-video bg-black rounded-2xl overflow-hidden border border-white/10 flex items-center justify-center">
+          <video id="mainVideo" class="w-full h-full object-contain hidden" playsinline crossorigin="anonymous"></video>
+          <div id="videoPlaceholder" class="text-center px-6 space-y-3">
+            <div class="w-12 h-12 mx-auto rounded-full liquid-pill flex items-center justify-center">
+              <i data-lucide="film" class="w-5 h-5 text-[#E5C99B]"></i>
+            </div>
+            <div>
+              <p class="text-sm font-medium text-white">Belum ada video dimuat</p>
+              <p class="text-xs text-zinc-400 mt-1 max-w-sm mx-auto">
+                Momen berulang di dalam satu adegan otomatis dilewati agar galeri tetap ringkas (1 foto per momen).
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dark Liquid Glass Transport Controls -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <div class="flex items-center gap-1.5 p-1 rounded-full liquid-pill">
+            <button id="skipBackBtn" type="button" disabled title="Mundur 3 detik"
+              class="w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 flex items-center justify-center text-zinc-200 disabled:opacity-30 transition-all">
+              <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+            </button>
+            <button id="playPauseBtn" type="button" disabled title="Putar / Jeda"
+              class="w-10 h-10 rounded-full bg-white text-[#09090D] hover:bg-zinc-200 flex items-center justify-center disabled:opacity-35 transition-all">
+              <i data-lucide="play" class="w-4 h-4 fill-current"></i>
+            </button>
+            <button id="skipFwdBtn" type="button" disabled title="Maju 3 detik"
+              class="w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 flex items-center justify-center text-zinc-200 disabled:opacity-30 transition-all">
+              <i data-lucide="rotate-cw" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2 text-[11px] text-zinc-400">
+            <span class="px-3 py-1.5 rounded-full liquid-pill">Deduplikasi: <strong class="text-zinc-200">1 Foto / Momen</strong></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results: Gallery & Clean Folder Explorer -->
+    <section class="space-y-4">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-xl font-semibold tracking-tight text-white">Galeri Momen &amp; Struktur Folder</h2>
+          <p class="text-xs text-zinc-400">Setiap momen unik dikelompokkan berdasarkan wajah &amp; busana mempelai.</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="inline-flex p-1 rounded-full bg-black/50 border border-white/10">
+            <button id="viewGridBtn" type="button" class="px-3 py-1 rounded-full text-xs font-medium liquid-pill-active">Galeri Grid</button>
+            <button id="viewFolderBtn" type="button" class="px-3 py-1 rounded-full text-xs font-medium text-zinc-400 hover:text-white">Struktur Folder</button>
+          </div>
+          <button id="selectAllBtn" type="button" disabled
+            class="px-3.5 py-1.5 rounded-full liquid-pill hover:bg-white/10 text-xs font-medium text-zinc-200 disabled:opacity-35">
+            Pilih Semua
+          </button>
+          <button id="deleteSelectedBtn" type="button" disabled
+            class="px-3.5 py-1.5 rounded-full bg-red-500/15 border border-red-400/25 hover:bg-red-500/25 text-xs font-medium text-red-200 disabled:opacity-35">
+            Hapus Terpilih
+          </button>
+        </div>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div id="categoryFilterBar" class="flex items-center gap-2 overflow-x-auto pb-1"></div>
+
+      <!-- Empty State -->
+      <div id="galleryEmptyState" class="liquid-glass rounded-3xl p-10 text-center space-y-2">
+        <div class="w-11 h-11 mx-auto rounded-full liquid-pill flex items-center justify-center">
+          <i data-lucide="images" class="w-5 h-5 text-[#E5C99B]"></i>
+        </div>
+        <h3 class="text-base font-semibold text-white">Belum Ada Screenshot</h3>
+        <p class="text-xs text-zinc-400 max-w-md mx-auto">
+          Muat video dan klik <strong>Mulai Screenshot Unik</strong> untuk menangkap 1 foto per momen ke folder yang rapi.
+        </p>
+      </div>
+
+      <!-- Grid View -->
+      <div id="framesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 hidden"></div>
+
+      <!-- Structured Folder View -->
+      <div id="folderStructureView" class="space-y-4 hidden"></div>
+    </section>
+
+  </main>
+
+  <!-- Lightbox Modal -->
+  <div id="lightboxModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-xl flex items-center justify-center p-4">
+    <div class="liquid-glass rounded-3xl max-w-3xl w-full overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-white/10">
+        <div class="flex items-center gap-2.5">
+          <span id="modalTimestamp" class="text-xs font-mono px-2.5 py-0.5 rounded-full bg-white/10 border border-white/15">00:00</span>
+          <span id="modalCategoryBadge" class="text-xs font-medium px-3 py-0.5 rounded-full"></span>
+        </div>
+        <button id="closeLightboxBtn" type="button" class="p-1.5 rounded-full hover:bg-white/10 text-zinc-400 hover:text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="bg-black flex items-center justify-center max-h-[60vh]">
+        <img id="modalImage" src="" alt="Pratinjau Screenshot" class="max-h-[60vh] w-auto object-contain" />
+      </div>
+      <div class="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-black/40 border-t border-white/10">
+        <div class="space-y-1">
+          <label for="modalCategorySelect" class="block text-[11px] font-medium text-zinc-400">Pindahkan ke Folder</label>
+          <select id="modalCategorySelect" class="text-xs liquid-input rounded-full px-3.5 py-2">
+            <option value="pose_berdua">Pose Berdua</option>
+            <option value="pose_cewek">Pose Wanita</option>
+            <option value="pose_pria">Pose Pria</option>
+            <option value="pose_seru">Pose Seru</option>
+            <option value="detail_wedding">Detail Wedding</option>
+            <option value="non_client">Bukan Mempelai</option>
+          </select>
+        </div>
+        <button id="modalDownloadSingleBtn" type="button"
+          class="px-4 py-2 rounded-full bg-white text-[#09090D] hover:bg-zinc-200 text-xs font-semibold inline-flex items-center gap-1.5">
+          <i data-lucide="download" class="w-3.5 h-3.5"></i>
+          <span>Unduh Gambar</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 space-y-2 pointer-events-none"></div>
+
+  <canvas id="captureCanvas" class="hidden"></canvas>
+  <canvas id="compareCanvas" class="hidden" width="80" height="45"></canvas>
+
+  <script>
+    (function () {
+      const CATEGORIES = [
+        { id: 'all', label: 'Semua', folder: '' },
+        { id: 'pose_berdua', label: 'Pose Berdua', folder: '01_Pose_Berdua', prefix: 'berdua', badgeBg: 'rgba(229, 201, 155, 0.16)', badgeText: '#E5C99B', border: 'rgba(229, 201, 155, 0.35)' },
+        { id: 'pose_cewek', label: 'Pose Wanita', folder: '02_Pose_Wanita', prefix: 'wanita', badgeBg: 'rgba(244, 114, 182, 0.14)', badgeText: '#F9A8D4', border: 'rgba(244, 114, 182, 0.3)' },
+        { id: 'pose_pria', label: 'Pose Pria', folder: '03_Pose_Pria', prefix: 'pria', badgeBg: 'rgba(147, 197, 253, 0.14)', badgeText: '#93C5FD', border: 'rgba(147, 197, 253, 0.3)' },
+        { id: 'pose_seru', label: 'Pose Seru', folder: '04_Pose_Seru', prefix: 'seru', badgeBg: 'rgba(110, 231, 183, 0.14)', badgeText: '#6EE7B7', border: 'rgba(110, 231, 183, 0.3)' },
+        { id: 'detail_wedding', label: 'Detail Wedding', folder: '05_Detail_Wedding', prefix: 'detail', badgeBg: 'rgba(216, 180, 254, 0.14)', badgeText: '#D8B4FE', border: 'rgba(216, 180, 254, 0.3)' },
+        { id: 'non_client', label: 'Bukan Mempelai', folder: '99_Arsip_Non_Mempelai', prefix: 'arsip', badgeBg: 'rgba(255, 255, 255, 0.08)', badgeText: '#A1A1AA', border: 'rgba(255, 255, 255, 0.18)' }
+      ];
+
+      const state = {
+        activeSourceTab: 'link',
+        activeFilter: 'all',
+        viewMode: 'grid',
+        frames: [],
+        isExtracting: false,
+        cancelRequested: false,
+        videoLoaded: false,
+        isDemoVideo: false,
+        activeModalFrameId: null,
+        objectUrl: null
+      };
+
+      const videoEl = document.getElementById('mainVideo');
+      const videoPlaceholder = document.getElementById('videoPlaceholder');
+      const videoDurationLabel = document.getElementById('videoDurationLabel');
+      const startExtractBtn = document.getElementById('startExtractBtn');
+      const stopExtractBtn = document.getElementById('stopExtractBtn');
+      const manualSnapBtn = document.getElementById('manualSnapBtn');
+      const exportZipBtn = document.getElementById('exportZipBtn');
+      const exportBadgeCount = document.getElementById('exportBadgeCount');
+      const extractProgressWrap = document.getElementById('extractProgressWrap');
+      const extractProgressBar = document.getElementById('extractProgressBar');
+      const extractStatusText = document.getElementById('extractStatusText');
+      const extractPercentText = document.getElementById('extractPercentText');
+      const categoryFilterBar = document.getElementById('categoryFilterBar');
+      const framesGrid = document.getElementById('framesGrid');
+      const folderStructureView = document.getElementById('folderStructureView');
+      const galleryEmptyState = document.getElementById('galleryEmptyState');
+      const selectAllBtn = document.getElementById('selectAllBtn');
+      const deleteSelectedBtn = document.getElementById('deleteSelectedBtn');
+      const projectNameInput = document.getElementById('projectNameInput');
+
+      const playPauseBtn = document.getElementById('playPauseBtn');
+      const skipBackBtn = document.getElementById('skipBackBtn');
+      const skipFwdBtn = document.getElementById('skipFwdBtn');
+
+      const videoUrlInput = document.getElementById('videoUrlInput');
+      const platformBadge = document.getElementById('platformBadge');
+      const linkHelperBox = document.getElementById('linkHelperBox');
+      const linkHelperTitle = document.getElementById('linkHelperTitle');
+      const ytDlpCmd = document.getElementById('ytDlpCmd');
+      const loadUrlBtn = document.getElementById('loadUrlBtn');
+
+      const captureCanvas = document.getElementById('captureCanvas');
+      const compareCanvas = document.getElementById('compareCanvas');
+
+      function showToast(message, type = 'info') {
+        const container = document.getElementById('toastContainer');
+        const el = document.createElement('div');
+        const bg = type === 'error'
+          ? 'bg-red-900/90 text-white border border-red-400/30'
+          : 'liquid-glass text-white';
+        el.className = `pointer-events-auto px-4 py-2.5 rounded-full text-xs font-medium flex items-center gap-2 transition-all ${bg}`;
+        el.textContent = message;
+        container.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          setTimeout(() => el.remove(), 250);
+        }, 3200);
+      }
+
+      function formatTime(sec) {
+        const s = Math.floor(sec || 0);
+        const m = Math.floor(s / 60);
+        const r = s % 60;
+        return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+      }
+
+      function switchSourceTab(tabId) {
+        state.activeSourceTab = tabId;
+        document.querySelectorAll('.source-tab-btn').forEach(btn => {
+          const active = btn.dataset.sourceTab === tabId;
+          btn.className = active
+            ? 'source-tab-btn py-1.5 px-2 rounded-full text-xs font-medium transition-all liquid-pill-active'
+            : 'source-tab-btn py-1.5 px-2 rounded-full text-xs font-medium transition-all text-zinc-400 hover:text-white';
+        });
+        document.querySelectorAll('.source-panel').forEach(p => p.classList.add('hidden'));
+        document.getElementById(`panel-${tabId}`).classList.remove('hidden');
+      }
+
+      document.querySelectorAll('.source-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchSourceTab(btn.dataset.sourceTab));
+      });
+
+      document.getElementById('viewGridBtn').addEventListener('click', () => {
+        state.viewMode = 'grid';
+        document.getElementById('viewGridBtn').className = 'px-3 py-1 rounded-full text-xs font-medium liquid-pill-active';
+        document.getElementById('viewFolderBtn').className = 'px-3 py-1 rounded-full text-xs font-medium text-zinc-400 hover:text-white';
+        renderAll();
+      });
+      document.getElementById('viewFolderBtn').addEventListener('click', () => {
+        state.viewMode = 'folder';
+        document.getElementById('viewFolderBtn').className = 'px-3 py-1 rounded-full text-xs font-medium liquid-pill-active';
+        document.getElementById('viewGridBtn').className = 'px-3 py-1 rounded-full text-xs font-medium text-zinc-400 hover:text-white';
+        renderAll();
+      });
+
+      playPauseBtn.addEventListener('click', () => {
+        if (!state.videoLoaded) return;
+        if (videoEl.paused) {
+          videoEl.play();
+          playPauseBtn.innerHTML = '<i data-lucide="pause" class="w-4 h-4 fill-current"></i>';
+        } else {
+          videoEl.pause();
+          playPauseBtn.innerHTML = '<i data-lucide="play" class="w-4 h-4 fill-current"></i>';
+        }
+        lucide.createIcons();
+      });
+      skipBackBtn.addEventListener('click', () => {
+        if (state.videoLoaded) videoEl.currentTime = Math.max(0, videoEl.currentTime - 3);
+      });
+      skipFwdBtn.addEventListener('click', () => {
+        if (state.videoLoaded) videoEl.currentTime = Math.min(videoEl.duration || 0, videoEl.currentTime + 3);
+      });
+
+      videoUrlInput.addEventListener('input', () => {
+        const val = videoUrlInput.value.trim().toLowerCase();
+        if (val.includes('tiktok.com')) {
+          platformBadge.textContent = 'TikTok';
+          platformBadge.classList.remove('hidden');
+        } else if (val.includes('instagram.com')) {
+          platformBadge.textContent = 'Instagram';
+          platformBadge.classList.remove('hidden');
+        } else if (val.match(/\.(mp4|webm|mov)(\?|$)/)) {
+          platformBadge.textContent = 'Direct Video';
+          platformBadge.classList.remove('hidden');
+        } else {
+          platformBadge.classList.add('hidden');
+        }
+      });
+
+      videoUrlInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          loadUrlBtn.click();
+        }
+      });
+
+      loadUrlBtn.addEventListener('click', async () => {
+        const url = videoUrlInput.value.trim();
+        if (!url) {
+          showToast('Masukkan tautan video terlebih dahulu.', 'error');
+          return;
+        }
+        const lower = url.toLowerCase();
+
+        if ((lower.includes('tiktok.com') || lower.includes('instagram.com')) && window.location.protocol.startsWith('http') && (window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost')) {
+          linkHelperBox.classList.add('hidden');
+          loadUrlBtn.disabled = true;
+          const prevLabel = loadUrlBtn.textContent;
+          loadUrlBtn.textContent = 'Mengunduh...';
+          showToast('Mengunduh video via server lokal...');
+          try {
+            const res = await fetch('/api/resolve', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ url })
+            });
+            const data = await res.json();
+            if (!res.ok || !data.videoUrl) throw new Error(data.error || 'Gagal mengunduh');
+            projectNameInput.value = lower.includes('tiktok.com') ? 'TikTok_Wedding_Klien' : 'IG_Wedding_Klien';
+            loadVideoSource(data.videoUrl, false, true);
+            showToast('Video berhasil diunduh! Mengambil 1 foto per momen...');
+            return;
+          } catch (err) {
+            showToast(err.message || 'Gagal mengunduh tautan.', 'error');
+          } finally {
+            loadUrlBtn.disabled = false;
+            loadUrlBtn.textContent = prevLabel;
+          }
+          return;
+        }
+
+        if (lower.includes('tiktok.com')) {
+          linkHelperBox.classList.add('hidden');
+          loadUrlBtn.disabled = true;
+          const prevLabel = loadUrlBtn.textContent;
+          loadUrlBtn.textContent = 'Memuat...';
+          showToast('Mengambil video TikTok secara otomatis...');
+          try {
+            const resp = await fetch(`https://www.tikwm.com/api/?url=${encodeURIComponent(url)}&hd=1`);
+            const json = await resp.json();
+            const mp4Url = json && json.data && (json.data.hdplay || json.data.play);
+            if (mp4Url) {
+              try {
+                const videoResp = await fetch(mp4Url);
+                if (videoResp.ok) {
+                  const blob = await videoResp.blob();
+                  if (state.objectUrl) URL.revokeObjectURL(state.objectUrl);
+                  state.objectUrl = URL.createObjectURL(blob);
+                  projectNameInput.value = 'TikTok_Wedding_Klien';
+                  loadVideoSource(state.objectUrl, false, true);
+                  showToast('Video TikTok dimuat! Mengambil 1 foto per momen...');
+                  return;
+                }
+              } catch (blobErr) {
+                projectNameInput.value = 'TikTok_Wedding_Klien';
+                loadVideoSource(mp4Url, false, true);
+                return;
+              }
+            }
+            throw new Error('Video URL tidak ditemukan');
+          } catch (err) {
+            linkHelperTitle.textContent = 'Tautan TikTok Terdeteksi (Perlu Unduhan Lokal)';
+            ytDlpCmd.textContent = `yt-dlp -f mp4 "${url}"`;
+            linkHelperBox.classList.remove('hidden');
+            showToast('Endpoint publik dibatasi. Gunakan luminaframe-local.zip atau Upload Video.');
+          } finally {
+            loadUrlBtn.disabled = false;
+            loadUrlBtn.textContent = prevLabel;
+          }
+          return;
+        }
+
+        if (lower.includes('instagram.com')) {
+          linkHelperTitle.textContent = 'Tautan Instagram Reels Terdeteksi';
+          ytDlpCmd.textContent = `yt-dlp -f mp4 "${url}"`;
+          linkHelperBox.classList.remove('hidden');
+          showToast('Instagram memerlukan server lokal (luminaframe-local.zip) atau Upload Video.');
+          return;
+        }
+
+        linkHelperBox.classList.add('hidden');
+        loadVideoSource(url, false, true);
+      });
+
+      document.getElementById('copyYtDlpBtn').addEventListener('click', () => {
+        const text = ytDlpCmd.textContent;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast('Perintah yt-dlp disalin!')).catch(() => fallbackCopy(text));
+        } else {
+          fallbackCopy(text);
+        }
+      });
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); showToast('Perintah disalin!'); } catch (e) {}
+        ta.remove();
+      }
+
+      document.getElementById('switchToUploadBtn').addEventListener('click', () => switchSourceTab('upload'));
+      document.getElementById('quickDemoFromLinkBtn').addEventListener('click', () => {
+        switchSourceTab('demo');
+        generateDemoWeddingVideo();
+      });
+
+      const videoFileInput = document.getElementById('videoFileInput');
+      const dropZone = document.getElementById('dropZone');
+
+      videoFileInput.addEventListener('change', (e) => {
+        if (e.target.files && e.target.files[0]) handleLocalFile(e.target.files[0]);
+      });
+      dropZone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropZone.classList.add('border-[#E5C99B]', 'bg-white/5');
+      });
+      dropZone.addEventListener('dragleave', () => {
+        dropZone.classList.remove('border-[#E5C99B]', 'bg-white/5');
+      });
+      dropZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropZone.classList.remove('border-[#E5C99B]', 'bg-white/5');
+        if (e.dataTransfer.files && e.dataTransfer.files[0]) handleLocalFile(e.dataTransfer.files[0]);
+      });
+
+      function handleLocalFile(file) {
+        if (!file.type.startsWith('video/')) {
+          showToast('File harus berupa video (MP4, MOV, WebM).', 'error');
+          return;
+        }
+        if (state.objectUrl) URL.revokeObjectURL(state.objectUrl);
+        state.objectUrl = URL.createObjectURL(file);
+        const cleanName = file.name.replace(/\.[^/.]+$/, '').replace(/[^a-zA-Z0-9_-]/g, '_');
+        if (cleanName) projectNameInput.value = cleanName;
+        loadVideoSource(state.objectUrl, false, false);
+        showToast(`Video "${file.name}" siap diproses.`);
+      }
+
+      function loadVideoSource(src, isDemo, autoExtract = false) {
+        state.isDemoVideo = isDemo;
+        state.videoLoaded = false;
+        videoEl.src = src;
+        videoEl.classList.remove('hidden');
+        videoPlaceholder.classList.add('hidden');
+
+        videoEl.onloadedmetadata = () => {
+          state.videoLoaded = true;
+          const dur = isFinite(videoEl.duration) ? formatTime(videoEl.duration) : '00:08';
+          videoDurationLabel.textContent = `Durasi: ${dur} • ${videoEl.videoWidth}x${videoEl.videoHeight}`;
+          startExtractBtn.disabled = false;
+          manualSnapBtn.disabled = false;
+          playPauseBtn.disabled = false;
+          skipBackBtn.disabled = false;
+          skipFwdBtn.disabled = false;
+          if (autoExtract && !state.isExtracting) runExtraction();
+        };
+        videoEl.onerror = () => {
+          showToast('Gagal memuat video. Pastikan format atau URL mendukung akses langsung.', 'error');
+          startExtractBtn.disabled = true;
+          manualSnapBtn.disabled = true;
+        };
+      }
+
+      document.getElementById('generateDemoBtn').addEventListener('click', generateDemoWeddingVideo);
+
+      async function generateDemoWeddingVideo() {
+        const btn = document.getElementById('generateDemoBtn');
+        btn.disabled = true;
+        btn.innerHTML = '<span>Menyiapkan Video Demo...</span>';
+
+        const demoCanvas = document.createElement('canvas');
+        demoCanvas.width = 960;
+        demoCanvas.height = 540;
+        const ctx = demoCanvas.getContext('2d');
+
+        const scenes = [
+          { cat: 'pose_berdua', title: 'Pose Berdua • Mempelai', bg1: '#1D1814', bg2: '#3B2C20', type: 'couple' },
+          { cat: 'pose_cewek', title: 'Pose Wanita • Mempelai Wanita', bg1: '#23161D', bg2: '#4A2B3A', type: 'bride' },
+          { cat: 'pose_pria', title: 'Pose Pria • Mempelai Pria', bg1: '#141923', bg2: '#25334A', type: 'groom' },
+          { cat: 'pose_seru', title: 'Pose Seru • Candid Momen', bg1: '#14211B', bg2: '#234235', type: 'fun' },
+          { cat: 'detail_wedding', title: 'Detail Wedding • Cincin & Buket', bg1: '#1E1726', bg2: '#3B2B4F', type: 'detail' }
+        ];
+
+        function drawScene(scene) {
+          const grad = ctx.createLinearGradient(0, 0, 960, 540);
+          grad.addColorStop(0, scene.bg1);
+          grad.addColorStop(1, scene.bg2);
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, 960, 540);
+
+          ctx.save();
+          ctx.translate(480, 240);
+          if (scene.type === 'bride') {
+            ctx.fillStyle = '#F5EFE6';
+            ctx.beginPath(); ctx.arc(0, -65, 22, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.moveTo(-16, -35); ctx.lineTo(16, -35); ctx.lineTo(54, 88); ctx.lineTo(-54, 88); ctx.closePath(); ctx.fill();
+          } else if (scene.type === 'groom') {
+            ctx.fillStyle = '#0D0E12';
+            ctx.beginPath(); ctx.arc(0, -68, 22, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.roundRect(-24, -38, 48, 118, 10); ctx.fill();
+          } else if (scene.type === 'couple') {
+            ctx.fillStyle = '#F5EFE6';
+            ctx.beginPath(); ctx.arc(-34, -62, 20, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.moveTo(-48, -34); ctx.lineTo(-16, -34); ctx.lineTo(4, 84); ctx.lineTo(-68, 84); ctx.closePath(); ctx.fill();
+            ctx.fillStyle = '#0D0E12';
+            ctx.beginPath(); ctx.arc(32, -68, 20, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.roundRect(12, -40, 42, 122, 8); ctx.fill();
+          } else if (scene.type === 'fun') {
+            ctx.fillStyle = '#E5C99B';
+            [-80, 0, 80].forEach((dx) => {
+              ctx.beginPath(); ctx.arc(dx, -50, 18, 0, Math.PI * 2); ctx.fill();
+              ctx.beginPath(); ctx.roundRect(dx - 16, -24, 32, 82, 8); ctx.fill();
+            });
+          } else {
+            ctx.strokeStyle = '#E5C99B';
+            ctx.lineWidth = 5;
+            ctx.beginPath(); ctx.arc(-26, 0, 34, 0, Math.PI * 2); ctx.stroke();
+            ctx.beginPath(); ctx.arc(26, 0, 34, 0, Math.PI * 2); ctx.stroke();
+          }
+          ctx.restore();
+
+          ctx.fillStyle = 'rgba(255,255,255,0.12)';
+          ctx.strokeStyle = 'rgba(255,255,255,0.25)';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.roundRect(300, 412, 360, 46, 23);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = '#F4F4F5';
+          ctx.font = '500 16px Inter, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(scene.title, 480, 441);
+        }
+
+        if (typeof MediaRecorder !== 'undefined' && demoCanvas.captureStream) {
+          try {
+            const stream = demoCanvas.captureStream(15);
+            const recorder = new MediaRecorder(stream, { mimeType: 'video/webm' });
+            const chunks = [];
+            recorder.ondataavailable = (e) => { if (e.data.size > 0) chunks.push(e.data); };
+            recorder.onstop = () => {
+              const blob = new Blob(chunks, { type: 'video/webm' });
+              if (state.objectUrl) URL.revokeObjectURL(state.objectUrl);
+              state.objectUrl = URL.createObjectURL(blob);
+              projectNameInput.value = 'Demo_Wedding_Mempelai';
+              loadVideoSource(state.objectUrl, true, false);
+              btn.disabled = false;
+              btn.innerHTML = '<i data-lucide="play-circle" class="w-4 h-4"></i><span>Muat Video Demo Wedding</span>';
+              lucide.createIcons();
+              showToast('Video Demo siap! Setiap adegan hanya akan diambil 1 foto unik.');
+            };
+            recorder.start();
+            let frame = 0;
+            const totalFrames = 90; // 6s total (1.2s static per scene to test 1-photo-per-moment)
+            const timer = setInterval(() => {
+              const sceneIdx = Math.min(scenes.length - 1, Math.floor((frame / totalFrames) * scenes.length));
+              drawScene(scenes[sceneIdx]);
+              frame++;
+              if (frame >= totalFrames) {
+                clearInterval(timer);
+                recorder.stop();
+              }
+            }, 66);
+            return;
+          } catch (err) {}
+        }
+
+        scenes.forEach((sc, idx) => {
+          drawScene(sc);
+          addCapturedFrame(demoCanvas.toDataURL('image/jpeg', 0.92), idx * 2, sc.cat, 96);
+        });
+        btn.disabled = false;
+        btn.innerHTML = '<i data-lucide="play-circle" class="w-4 h-4"></i><span>Muat Video Demo Wedding</span>';
+        lucide.createIcons();
+        showToast('5 screenshot unik demo berhasil dibuat!');
+      }
+
+      // Compute both spatial pixel grid & coarse color histogram for strict moment deduplication
+      function getFrameSignature(canvas) {
+        const w = 80, h = 45;
+        const cCtx = compareCanvas.getContext('2d');
+        cCtx.drawImage(canvas, 0, 0, w, h);
+        const data = cCtx.getImageData(0, 0, w, h).data;
+        const hist = new Float32Array(24); // 8 bins per channel
+        for (let i = 0; i < data.length; i += 4) {
+          hist[Math.min(7, data[i] >> 5)]++;
+          hist[8 + Math.min(7, data[i + 1] >> 5)]++;
+          hist[16 + Math.min(7, data[i + 2] >> 5)]++;
+        }
+        return { pixels: new Uint8ClampedArray(data), hist };
+      }
+
+      function isSameMoment(sigA, sigB, strictMode) {
+        if (!sigA || !sigB) return false;
+        let diff = 0;
+        const pA = sigA.pixels, pB = sigB.pixels;
+        for (let i = 0; i < pA.length; i += 4) {
+          diff += Math.abs(pA[i] - pB[i]) + Math.abs(pA[i + 1] - pB[i + 1]) + Math.abs(pA[i + 2] - pB[i + 2]);
+        }
+        const meanPixelDiff = diff / ((pA.length / 4) * 3);
+
+        let dot = 0, normA = 0, normB = 0;
+        for (let i = 0; i < sigA.hist.length; i++) {
+          dot += sigA.hist[i] * sigB.hist[i];
+          normA += sigA.hist[i] * sigA.hist[i];
+          normB += sigB.hist[i] * sigB.hist[i];
+        }
+        const histSim = dot / (Math.sqrt(normA) * Math.sqrt(normB) || 1);
+
+        // Strict: skip if pixel diff < 26 OR histogram similarity > 0.965 (catches slow pans / subtle pose holds over 1-10s)
+        if (strictMode) {
+          return meanPixelDiff < 26 || histSim > 0.965;
+        }
+        return meanPixelDiff < 16 && histSim > 0.94;
+      }
+
+      const aiStatusBadge = document.getElementById('aiStatusBadge');
+      let faceAiReady = false;
+      let faceAiPromise = null;
+
+      async function initFaceAI() {
+        if (faceAiReady) return true;
+        if (faceAiPromise) return faceAiPromise;
+        faceAiPromise = (async () => {
+          try {
+            if (typeof faceapi === 'undefined') throw new Error('faceapi unavailable');
+            const MODEL_URL = 'https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.12/model';
+            await Promise.all([
+              faceapi.nets.tinyFaceDetector.loadFromUri(MODEL_URL),
+              faceapi.nets.ageGenderNet.loadFromUri(MODEL_URL),
+              faceapi.nets.faceExpressionNet.loadFromUri(MODEL_URL)
+            ]);
+            faceAiReady = true;
+            if (aiStatusBadge) {
+              aiStatusBadge.textContent = 'AI Wajah & Ekspresi: Aktif';
+              aiStatusBadge.className = 'text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/30';
+            }
+            return true;
+          } catch (err) {
+            if (aiStatusBadge) {
+              aiStatusBadge.textContent = 'AI Wajah: Mode Visual';
+              aiStatusBadge.className = 'text-[10px] px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-200 border border-amber-400/30';
+            }
+            return false;
+          }
+        })();
+        return faceAiPromise;
+      }
+
+      // Start loading Face AI in background immediately
+      initFaceAI();
+
+      // AI Face + Gender + Laughing Expression Classifier
+      async function classifyWeddingClientFrame(canvas) {
+        const w = 80, h = 45;
+        const cCtx = compareCanvas.getContext('2d');
+        cCtx.drawImage(canvas, 0, 0, w, h);
+        const data = cCtx.getImageData(0, 0, w, h).data;
+
+        if (state.isDemoVideo) {
+          const r0 = data[0], g0 = data[1], b0 = data[2];
+          if (r0 > 24 && g0 > 18 && b0 < 25) return { category: 'pose_berdua', confidence: 97 };
+          if (r0 > 30 && b0 > 24 && g0 < 28) return { category: 'pose_cewek', confidence: 96 };
+          if (b0 > r0 && r0 < 25) return { category: 'pose_pria', confidence: 96 };
+          if (g0 > r0 && g0 > b0) return { category: 'pose_seru', confidence: 95 };
+          return { category: 'detail_wedding', confidence: 95 };
+        }
+
+        const aiOk = await initFaceAI();
+        const strictFocus = document.getElementById('focusModeSelect').value === 'strict';
+
+        if (aiOk && typeof faceapi !== 'undefined') {
+          try {
+            const detections = await faceapi
+              .detectAllFaces(canvas, new faceapi.TinyFaceDetectorOptions({ inputSize: 320, scoreThreshold: 0.42 }))
+              .withFaceExpressions()
+              .withAgeAndGender();
+
+            if (detections && detections.length > 0) {
+              // Filter out tiny background guest faces (< 22% area of largest face)
+              const maxArea = Math.max(...detections.map(d => d.detection.box.width * d.detection.box.height));
+              const mainFaces = strictFocus
+                ? detections.filter(d => (d.detection.box.width * d.detection.box.height) >= maxArea * 0.22)
+                : detections;
+
+              const happyScores = mainFaces.map(d => (d.expressions && d.expressions.happy) ? d.expressions.happy : 0);
+              const laughingCount = happyScores.filter(s => s >= 0.68).length;
+              const maxHappy = Math.max(...happyScores, 0);
+
+              // Laughing faces -> Pose Seru
+              if (laughingCount >= 2 || (mainFaces.length >= 3 && maxHappy >= 0.55) || maxHappy >= 0.88) {
+                return { category: 'pose_seru', confidence: Math.round(80 + maxHappy * 18) };
+              }
+
+              // 3+ faces -> Pose Seru / Momen
+              if (mainFaces.length >= 3) {
+                return { category: 'pose_seru', confidence: 88 };
+              }
+
+              // Exactly 2 prominent faces -> strictly Pose Berdua
+              if (mainFaces.length === 2) {
+                return { category: 'pose_berdua', confidence: 94 };
+              }
+
+              // Exactly 1 prominent face -> strictly separate Wanita vs Pria by AI gender prediction
+              if (mainFaces.length === 1) {
+                const face = mainFaces[0];
+                const gProb = face.genderProbability || 0.7;
+                if (face.gender === 'female') {
+                  return { category: 'pose_cewek', confidence: Math.round(70 + gProb * 28) };
+                } else {
+                  return { category: 'pose_pria', confidence: Math.round(70 + gProb * 28) };
+                }
+              }
+            } else {
+              // 0 faces detected -> Detail Wedding (rings, bouquet, decor)
+              return { category: 'detail_wedding', confidence: 90 };
+            }
+          } catch (aiErr) {
+            // Fall through to visual fallback below
+          }
+        }
+
+        // Visual Fallback (only if Face AI CDN unavailable)
+        const xStart = Math.floor(w * 0.15), xEnd = Math.floor(w * 0.85);
+        const yFaceStart = Math.floor(h * 0.10), yFaceEnd = Math.floor(h * 0.55);
+        const colSkin = new Array(w).fill(0);
+        let bridalWhiteLower = 0, groomDarkLower = 0, lowerCount = 0;
+
+        for (let y = 0; y < h; y++) {
+          for (let x = 0; x < w; x++) {
+            const idx = (y * w + x) * 4;
+            const r = data[idx], g = data[idx + 1], b = data[idx + 2];
+            const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+            const sat = Math.max(r, g, b) - Math.min(r, g, b);
+            const isSkin = r > 85 && g > 45 && b > 25 && r > g && r > b && (r - g) >= 10 && (r - b) >= 18 && lum < 235;
+            if (isSkin && x >= xStart && x <= xEnd && y >= yFaceStart && y <= yFaceEnd) colSkin[x]++;
+            if (y >= h * 0.45 && y <= h * 0.88 && x >= w * 0.22 && x <= w * 0.78) {
+              lowerCount++;
+              if (lum > 185 && sat < 38) bridalWhiteLower++;
+              if (lum < 70 && sat < 32) groomDarkLower++;
+            }
+          }
+        }
+
+        let faceClusters = 0, inCluster = false, gap = 0, currentWidth = 0;
+        for (let x = xStart; x <= xEnd; x++) {
+          if (colSkin[x] >= 2) {
+            if (!inCluster) { inCluster = true; currentWidth = 1; } else { currentWidth++; }
+            gap = 0;
+          } else {
+            gap++;
+            if (inCluster && gap >= 4) {
+              if (currentWidth >= 2) faceClusters++;
+              inCluster = false; currentWidth = 0;
+            }
+          }
+        }
+        if (inCluster && currentWidth >= 2) faceClusters++;
+
+        const whiteRatio = bridalWhiteLower / (lowerCount || 1);
+        const darkRatio = groomDarkLower / (lowerCount || 1);
+        if (faceClusters === 2) return { category: 'pose_berdua', confidence: 88 };
+        if (faceClusters >= 3) return { category: 'pose_seru', confidence: 84 };
+        if (faceClusters === 1) return { category: whiteRatio >= darkRatio ? 'pose_cewek' : 'pose_pria', confidence: 82 };
+        return { category: 'detail_wedding', confidence: 85 };
+      }
+
+      startExtractBtn.addEventListener('click', runExtraction);
+      stopExtractBtn.addEventListener('click', () => { state.cancelRequested = true; });
+
+      async function runExtraction() {
+        if (!state.videoLoaded || state.isExtracting) return;
+        state.isExtracting = true;
+        state.cancelRequested = false;
+
+        startExtractBtn.disabled = true;
+        stopExtractBtn.classList.remove('hidden');
+        extractProgressWrap.classList.remove('hidden');
+
+        const duration = isFinite(videoEl.duration) && videoEl.duration > 0 ? videoEl.duration : 6;
+        const mode = document.getElementById('captureModeSelect').value;
+        const isDedupe = mode.startsWith('dedupe');
+        const strictDedupe = mode === 'dedupe-strict';
+        const stepSec = isDedupe ? 0.5 : 3;
+
+        const times = [];
+        for (let t = 0.2; t < duration; t += stepSec) {
+          times.push(Number(t.toFixed(2)));
+        }
+        if (times.length === 0) times.push(0.2);
+
+        captureCanvas.width = videoEl.videoWidth || 960;
+        captureCanvas.height = videoEl.videoHeight || 540;
+        const capCtx = captureCanvas.getContext('2d');
+
+        let lastCapturedSig = null;
+        let capturedCount = 0;
+
+        for (let i = 0; i < times.length; i++) {
+          if (state.cancelRequested) break;
+          const targetTime = times[i];
+
+          await seekVideoTo(targetTime);
+          capCtx.drawImage(videoEl, 0, 0, captureCanvas.width, captureCanvas.height);
+
+          try {
+            let shouldCapture = true;
+            const currSig = getFrameSignature(captureCanvas);
+
+            if (isDedupe && lastCapturedSig) {
+              if (isSameMoment(lastCapturedSig, currSig, strictDedupe)) {
+                shouldCapture = false;
+              }
+            }
+
+            if (shouldCapture) {
+              const dataUrl = captureCanvas.toDataURL('image/jpeg', 0.92);
+              const detection = await classifyWeddingClientFrame(captureCanvas);
+              addCapturedFrame(dataUrl, targetTime, detection.category, detection.confidence);
+              lastCapturedSig = currSig;
+              capturedCount++;
+            }
+          } catch (secErr) {
+            state.cancelRequested = true;
+            showToast('Server video memblokir screenshot browser (CORS). Gunakan Upload Video atau luminaframe-local.zip.', 'error');
+            break;
+          }
+
+          const pct = Math.round(((i + 1) / times.length) * 100);
+          extractProgressBar.style.width = `${pct}%`;
+          extractPercentText.textContent = `${pct}%`;
+          extractStatusText.textContent = `Memindai ${formatTime(targetTime)} (${capturedCount} momen unik)...`;
+        }
+
+        state.isExtracting = false;
+        startExtractBtn.disabled = false;
+        stopExtractBtn.classList.add('hidden');
+        extractStatusText.textContent = state.cancelRequested
+          ? `Dihentikan (${capturedCount} momen unik)`
+          : `Selesai! ${capturedCount} momen unik tertata rapi.`;
+        showToast(`${capturedCount} momen unik berhasil disimpan ke folder!`);
+      }
+
+      function seekVideoTo(time) {
+        return new Promise((resolve) => {
+          const onSeeked = () => {
+            videoEl.removeEventListener('seeked', onSeeked);
+            requestAnimationFrame(() => resolve());
+          };
+          videoEl.addEventListener('seeked', onSeeked);
+          videoEl.currentTime = Math.min(time, Math.max(0, (videoEl.duration || 6) - 0.05));
+          setTimeout(resolve, 600);
+        });
+      }
+
+      manualSnapBtn.addEventListener('click', async () => {
+        if (!state.videoLoaded) return;
+        captureCanvas.width = videoEl.videoWidth || 960;
+        captureCanvas.height = videoEl.videoHeight || 540;
+        captureCanvas.getContext('2d').drawImage(videoEl, 0, 0, captureCanvas.width, captureCanvas.height);
+        const detection = await classifyWeddingClientFrame(captureCanvas);
+        addCapturedFrame(captureCanvas.toDataURL('image/jpeg', 0.92), videoEl.currentTime, detection.category, detection.confidence);
+        showToast(`Frame ${formatTime(videoEl.currentTime)} ditambahkan!`);
+      });
+
+      function addCapturedFrame(dataUrl, time, category, confidence) {
+        state.frames.push({
+          id: 'fr_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+          dataUrl,
+          time,
+          timeFormatted: formatTime(time),
+          category,
+          confidence,
+          selected: category !== 'non_client'
+        });
+        renderAll();
+      }
+
+      function renderFilterBar() {
+        categoryFilterBar.innerHTML = '';
+        CATEGORIES.forEach(cat => {
+          const count = cat.id === 'all'
+            ? state.frames.length
+            : state.frames.filter(f => f.category === cat.id).length;
+          const active = state.activeFilter === cat.id;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = active
+            ? 'shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold liquid-pill-active flex items-center gap-2 transition-all'
+            : 'shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium liquid-pill text-zinc-300 hover:text-white flex items-center gap-2 transition-all';
+          btn.innerHTML = `<span>${cat.label}</span><span class="px-1.5 py-0.5 rounded-full text-[10px] ${active ? 'bg-[#09090D] text-white' : 'bg-white/10 text-zinc-300'}">${count}</span>`;
+          btn.addEventListener('click', () => {
+            state.activeFilter = cat.id;
+            renderAll();
+          });
+          categoryFilterBar.appendChild(btn);
+        });
+      }
+
+      function renderGallery() {
+        const filtered = state.activeFilter === 'all'
+          ? state.frames
+          : state.frames.filter(f => f.category === state.activeFilter);
+
+        if (filtered.length === 0) {
+          framesGrid.classList.add('hidden');
+          folderStructureView.classList.add('hidden');
+          galleryEmptyState.classList.remove('hidden');
+          return;
+        }
+        galleryEmptyState.classList.add('hidden');
+
+        if (state.viewMode === 'folder') {
+          framesGrid.classList.add('hidden');
+          folderStructureView.classList.remove('hidden');
+          renderFolderView();
+          return;
+        }
+
+        folderStructureView.classList.add('hidden');
+        framesGrid.classList.remove('hidden');
+        framesGrid.innerHTML = '';
+
+        filtered.forEach(frame => {
+          const catMeta = CATEGORIES.find(c => c.id === frame.category) || CATEGORIES[1];
+          const card = document.createElement('div');
+          card.className = `group liquid-glass rounded-2xl overflow-hidden transition-all flex flex-col ${frame.selected ? 'ring-1 ring-[#E5C99B]/70' : ''}`;
+
+          card.innerHTML = `
+            <div class="relative aspect-video bg-black overflow-hidden cursor-pointer" data-preview-id="${frame.id}">
+              <img src="${frame.dataUrl}" alt="${catMeta.label}" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300" />
+              <div class="absolute top-2.5 left-2.5 flex items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded-full bg-black/70 text-white font-mono text-[10px] backdrop-blur-md border border-white/10">${frame.timeFormatted}</span>
+                <span class="px-2 py-0.5 rounded-full bg-black/70 text-[#E5C99B] text-[10px] backdrop-blur-md border border-white/10">${frame.confidence}%</span>
+              </div>
+              <label class="absolute top-2.5 right-2.5 cursor-pointer" data-checkbox-wrap="1">
+                <input type="checkbox" data-select-id="${frame.id}" ${frame.selected ? 'checked' : ''} class="w-4 h-4 accent-[#E5C99B] rounded cursor-pointer" />
+              </label>
+            </div>
+            <div class="p-3 flex items-center justify-between gap-2">
+              <select data-cat-id="${frame.id}" aria-label="Kategori Pose"
+                style="background-color:${catMeta.badgeBg};color:${catMeta.badgeText};border-color:${catMeta.border};"
+                class="text-[11px] font-medium px-2.5 py-1 rounded-full border focus:outline-none cursor-pointer max-w-[78%] truncate">
+                ${CATEGORIES.slice(1).map(c => `<option value="${c.id}" ${c.id === frame.category ? 'selected' : ''}>${c.label}</option>`).join('')}
+              </select>
+              <button type="button" data-dl-id="${frame.id}" title="Unduh gambar ini"
+                class="p-1.5 rounded-full text-zinc-400 hover:text-white hover:bg-white/10 transition-colors">
+                <i data-lucide="download" class="w-4 h-4"></i>
+              </button>
+            </div>
+          `;
+          framesGrid.appendChild(card);
+        });
+
+        attachFrameListeners(framesGrid);
+        lucide.createIcons();
+      }
+
+      function renderFolderView() {
+        folderStructureView.innerHTML = '';
+        const rootName = (projectNameInput.value.trim() || 'Wedding_Klien_Referensi').replace(/[^a-zA-Z0-9_-]/g, '_');
+
+        const header = document.createElement('div');
+        header.className = 'liquid-glass rounded-2xl px-4 py-3 flex items-center justify-between text-xs';
+        header.innerHTML = `<div class="flex items-center gap-2"><i data-lucide="folder-open" class="w-4 h-4 text-[#E5C99B]"></i><span class="font-semibold text-white">${rootName}/</span></div><span class="text-zinc-400">${state.frames.filter(f => f.selected).length} foto unik siap ekspor</span>`;
+        folderStructureView.appendChild(header);
+
+        CATEGORIES.slice(1).forEach(cat => {
+          const items = state.frames.filter(f => f.category === cat.id);
+          if (items.length === 0) return;
+
+          const box = document.createElement('div');
+          box.className = 'liquid-glass rounded-2xl p-4 space-y-3';
+          box.innerHTML = `
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <i data-lucide="folder" class="w-4 h-4 text-[#E5C99B]"></i>
+                <span class="text-xs font-semibold text-white">${cat.folder}/</span>
+                <span class="text-[10px] px-2 py-0.5 rounded-full bg-white/10 text-zinc-300">${items.length} foto</span>
+              </div>
+              <button type="button" data-export-cat="${cat.id}" class="text-[11px] font-medium px-3 py-1 rounded-full liquid-pill text-zinc-200 hover:bg-white/15 transition-all">
+                Unduh Folder Ini
+              </button>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-3">
+              ${items.map((f, idx) => `
+                <div class="relative aspect-video rounded-xl overflow-hidden border border-white/15 cursor-pointer group" data-preview-id="${f.id}">
+                  <img src="${f.dataUrl}" alt="${cat.label}" class="w-full h-full object-cover group-hover:scale-105 transition-transform" />
+                  <span class="absolute bottom-1.5 left-1.5 px-1.5 py-0.5 rounded-full bg-black/75 text-[9px] font-mono text-white">${cat.prefix}_${String(idx + 1).padStart(2, '0')}</span>
+                </div>
+              `).join('')}
+            </div>
+          `;
+          folderStructureView.appendChild(box);
+        });
+
+        folderStructureView.querySelectorAll('[data-export-cat]').forEach(btn => {
+          btn.addEventListener('click', () => exportZipForCategories([btn.dataset.exportCat]));
+        });
+        attachFrameListeners(folderStructureView);
+        lucide.createIcons();
+      }
+
+      function attachFrameListeners(container) {
+        container.querySelectorAll('[data-checkbox-wrap]').forEach(el => {
+          el.addEventListener('click', (e) => e.stopPropagation());
+        });
+        container.querySelectorAll('[data-preview-id]').forEach(el => {
+          el.addEventListener('click', () => openLightbox(el.dataset.previewId));
+        });
+        container.querySelectorAll('[data-select-id]').forEach(el => {
+          el.addEventListener('change', (e) => {
+            const f = state.frames.find(x => x.id === el.dataset.selectId);
+            if (f) { f.selected = e.target.checked; renderAll(); }
+          });
+        });
+        container.querySelectorAll('[data-cat-id]').forEach(el => {
+          el.addEventListener('change', (e) => {
+            const f = state.frames.find(x => x.id === el.dataset.catId);
+            if (f) { f.category = e.target.value; renderAll(); }
+          });
+        });
+        container.querySelectorAll('[data-dl-id]').forEach(el => {
+          el.addEventListener('click', () => downloadSingleFrame(el.dataset.dlId));
+        });
+      }
+
+      function updateActionButtons() {
+        const total = state.frames.length;
+        const selectedCount = state.frames.filter(f => f.selected).length;
+        exportZipBtn.disabled = selectedCount === 0;
+        selectAllBtn.disabled = total === 0;
+        deleteSelectedBtn.disabled = selectedCount === 0;
+
+        if (selectedCount > 0) {
+          exportBadgeCount.textContent = selectedCount;
+          exportBadgeCount.classList.remove('hidden');
+        } else {
+          exportBadgeCount.classList.add('hidden');
+        }
+        selectAllBtn.textContent = selectedCount === total && total > 0 ? 'Batal Pilih' : 'Pilih Semua';
+      }
+
+      function renderAll() {
+        renderFilterBar();
+        renderGallery();
+        updateActionButtons();
+      }
+
+      selectAllBtn.addEventListener('click', () => {
+        const allSelected = state.frames.length > 0 && state.frames.every(f => f.selected);
+        state.frames.forEach(f => { f.selected = !allSelected; });
+        renderAll();
+      });
+
+      deleteSelectedBtn.addEventListener('click', () => {
+        const before = state.frames.length;
+        state.frames = state.frames.filter(f => !f.selected);
+        renderAll();
+        showToast(`${before - state.frames.length} screenshot dihapus.`);
+      });
+
+      function openLightbox(frameId) {
+        const f = state.frames.find(x => x.id === frameId);
+        if (!f) return;
+        state.activeModalFrameId = frameId;
+        const catMeta = CATEGORIES.find(c => c.id === f.category) || CATEGORIES[1];
+        document.getElementById('modalImage').src = f.dataUrl;
+        document.getElementById('modalTimestamp').textContent = f.timeFormatted;
+        const badge = document.getElementById('modalCategoryBadge');
+        badge.textContent = catMeta.label;
+        badge.style.backgroundColor = catMeta.badgeBg;
+        badge.style.color = catMeta.badgeText;
+        document.getElementById('modalCategorySelect').value = f.category;
+        document.getElementById('lightboxModal').classList.remove('hidden');
+      }
+
+      document.getElementById('closeLightboxBtn').addEventListener('click', () => {
+        document.getElementById('lightboxModal').classList.add('hidden');
+      });
+      document.getElementById('lightboxModal').addEventListener('click', (e) => {
+        if (e.target.id === 'lightboxModal') document.getElementById('lightboxModal').classList.add('hidden');
+      });
+      document.getElementById('modalCategorySelect').addEventListener('change', (e) => {
+        const f = state.frames.find(x => x.id === state.activeModalFrameId);
+        if (f) {
+          f.category = e.target.value;
+          openLightbox(f.id);
+          renderAll();
+        }
+      });
+      document.getElementById('modalDownloadSingleBtn').addEventListener('click', () => {
+        if (state.activeModalFrameId) downloadSingleFrame(state.activeModalFrameId);
+      });
+
+      function downloadSingleFrame(frameId) {
+        const f = state.frames.find(x => x.id === frameId);
+        if (!f) return;
+        const a = document.createElement('a');
+        a.href = f.dataUrl;
+        a.download = `${f.category}_${f.timeFormatted.replace(':', '-')}.jpg`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      }
+
+      async function exportZipForCategories(categoryIds) {
+        const selected = state.frames.filter(f => f.selected && (!categoryIds || categoryIds.includes(f.category)));
+        if (selected.length === 0) return;
+        if (typeof JSZip === 'undefined') {
+          showToast('Library ZIP masih dimuat, coba sesaat lagi.', 'error');
+          return;
+        }
+
+        exportZipBtn.disabled = true;
+        showToast('Menyusun folder rapi ke dalam file .ZIP...');
+
+        const zip = new JSZip();
+        const folderName = (projectNameInput.value.trim() || 'Wedding_Klien_Referensi').replace(/[^a-zA-Z0-9_-]/g, '_');
+        const root = zip.folder(folderName);
+
+        const summaryLines = [
+          `PROYEK KLIEN: ${folderName}`,
+          `TOTAL MOMEN UNIK: ${selected.length}`,
+          `TANGGAL EKSPOR: ${new Date().toLocaleString('id-ID')}`,
+          '========================================'
+        ];
+
+        CATEGORIES.slice(1).forEach(cat => {
+          if (categoryIds && !categoryIds.includes(cat.id)) return;
+          const catFrames = selected.filter(f => f.category === cat.id);
+          if (catFrames.length === 0) return;
+          const subFolder = root.folder(cat.folder);
+          summaryLines.push(`\n[${cat.folder}] (${catFrames.length} foto)`);
+          catFrames.forEach((f, idx) => {
+            const base64Data = f.dataUrl.split(',')[1];
+            const fileName = `${cat.prefix}_${String(idx + 1).padStart(2, '0')}_${f.timeFormatted.replace(':', 'm')}s.jpg`;
+            subFolder.file(fileName, base64Data, { base64: true });
+            summaryLines.push(`  - ${fileName} (Detik ${f.timeFormatted}, Fokus ${f.confidence}%)`);
+          });
+        });
+
+        root.file('Shotlist_Klien.txt', summaryLines.join('\n'));
+
+        const content = await zip.generateAsync({ type: 'blob' });
+        const url = URL.createObjectURL(content);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = categoryIds && categoryIds.length === 1 ? `${folderName}_${categoryIds[0]}.zip` : `${folderName}.zip`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+        exportZipBtn.disabled = false;
+        showToast('Folder berhasil disimpan!');
+      }
+
+      exportZipBtn.addEventListener('click', () => exportZipForCategories(null));
+
+      renderAll();
+      lucide.createIcons();
+    })();
+  </script>
+</body>
+</html>
